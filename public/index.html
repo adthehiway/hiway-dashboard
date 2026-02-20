@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛣️ Hiway Operations Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛣️</text></svg>">
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading dashboard...</p>
+    </div>
+
+    <div class="dashboard" id="dashboard" style="display: none;">
+        <header class="header">
+            <div class="header-content">
+                <h1>🛣️ Hiway Operations Dashboard</h1>
+                <p>Connected to <a href="https://github.com/adthehiway/hiway-dashboard" target="_blank">GitHub Repository</a></p>
+                <div class="stats" id="stats">
+                    <div class="stat p1">
+                        <span class="stat-number" id="p1-count">0</span>
+                        <span class="stat-label">🔥 Critical</span>
+                    </div>
+                    <div class="stat p2">
+                        <span class="stat-number" id="p2-count">0</span>
+                        <span class="stat-label">⚡ High</span>
+                    </div>
+                    <div class="stat p3">
+                        <span class="stat-number" id="p3-count">0</span>
+                        <span class="stat-label">🛠️ Medium</span>
+                    </div>
+                    <div class="stat p4">
+                        <span class="stat-number" id="p4-count">0</span>
+                        <span class="stat-label">🔄 Low</span>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="btn btn-primary" onclick="refreshTasks()">🔄 Refresh</button>
+                <button class="btn btn-success" onclick="showAddTaskModal()">➕ Add Task</button>
+                <a href="https://github.com/adthehiway/hiway-dashboard/issues" target="_blank" class="btn btn-secondary">🐙 GitHub Issues</a>
+            </div>
+        </header>
+
+        <main class="kanban-board" id="kanban-board">
+            <div class="column" data-priority="p1">
+                <div class="column-header p1">
+                    <h2>🔥 P1 Critical</h2>
+                    <span class="task-count" id="p1-header-count">0</span>
+                </div>
+                <div class="task-list" id="p1-tasks"></div>
+                <button class="add-task-btn" onclick="showAddTaskModal('p1')">+ Add Critical Task</button>
+            </div>
+
+            <div class="column" data-priority="p2">
+                <div class="column-header p2">
+                    <h2>⚡ P2 High</h2>
+                    <span class="task-count" id="p2-header-count">0</span>
+                </div>
+                <div class="task-list" id="p2-tasks"></div>
+                <button class="add-task-btn" onclick="showAddTaskModal('p2')">+ Add High Priority</button>
+            </div>
+
+            <div class="column" data-priority="p3">
+                <div class="column-header p3">
+                    <h2>🛠️ P3 Medium</h2>
+                    <span class="task-count" id="p3-header-count">0</span>
+                </div>
+                <div class="task-list" id="p3-tasks"></div>
+                <button class="add-task-btn" onclick="showAddTaskModal('p3')">+ Add Medium Priority</button>
+            </div>
+
+            <div class="column" data-priority="p4">
+                <div class="column-header p4">
+                    <h2>🔄 P4 Low</h2>
+                    <span class="task-count" id="p4-header-count">0</span>
+                </div>
+                <div class="task-list" id="p4-tasks"></div>
+                <button class="add-task-btn" onclick="showAddTaskModal('p4')">+ Add Low Priority</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Task</h3>
+                <button class="modal-close" onclick="hideModal()">&times;</button>
+            </div>
+            <form class="modal-form" id="task-form">
+                <div class="form-group">
+                    <label for="task-title">Task Title *</label>
+                    <input type="text" id="task-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority">
+                        <option value="p1">🔥 P1 Critical</option>
+                        <option value="p2">⚡ P2 High</option>
+                        <option value="p3">🛠️ P3 Medium</option>
+                        <option value="p4">🔄 P4 Low</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-assignee">Assignee</label>
+                    <input type="text" id="task-assignee" placeholder="GitHub username (optional)">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
